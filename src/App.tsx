@@ -1,6 +1,7 @@
+import "./shared/global.css"
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import Boludle from './Boludle'
-import BuildInfo from './components/dev/BuildInfo'
+import Boludle from './boludle/Boludle'
+import BuildInfo from './shared/BuildInfo'
 import Conexiones from './conexiones/Conexiones'
 
 function App() {

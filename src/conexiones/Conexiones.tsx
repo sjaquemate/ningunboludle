@@ -1,5 +1,5 @@
 
-// import "./styles/conexiones.css"; // fix this, makes boludle.com white bg
+import styles from "./styles/conexiones.module.css"
 import { twMerge } from 'tailwind-merge';
 import { useEffect, useState } from 'react';
 import { SolutionRow } from './components/SolutionRow';
@@ -60,7 +60,6 @@ export default function Conexiones() {
     canSubmit,
     solutions,
     noOfAttemptsRemaining,
-    gameEnded,
     gameWon,
     autoSolveEnded,
     emojiRepresentation
@@ -99,96 +98,121 @@ export default function Conexiones() {
     </div>
   }
   return (
-    <div className="h-screen w-screen flex flex-col bg-[#6CACE4]">
-      <InfoModal isOpen={isInfoOpen} handleClose={() => setIsInfoOpen(false)} />
-      <EndScreenModal
-        isOpen={isEndScreenOpen}
-        handleClose={() => setIsEndScreenOpen(false)}
-        emojiRepresentation={emojiRepresentation}
-        gameWon={gameWon}
-        onShare={() => triggerAlert("Copiado", 0, 5_000)}
-      />
-      {/* <div className="px-5 py-2 bg-slate-200">
-        <p className="text-sm italic mx-5 text-center">
-          Envianos sugerencias o comentarios a nuestro {' '}
-          <a className="underline font-bold" href="https://twitter.com/boludle">
-            Twitter!
-          </a>
-        </p>
-      </div> */}
-      <div className="px-5 py-2 bg-slate-200">
-        <p className="text-sm italic mx-5 text-center">
-          Por los creadores de {' '}
-          <a className="underline font-bold" href="https://boludle.com/">
-            Boludle.com
-          </a>
-        </p>
-      </div>
-      {/* <div className='flex w-full justify-center -translate-x-2'>
-        <img src={tango2} width={300}/>
-      </div> */}
-      <div className="mt-6 flex items-center justify-center">
-        <div className="flex-1"></div>
-        <div className='flex text-2xl sm:text-3xl font-montserrat select-none'>
-          <div className="">Conexiones&nbsp;</div>
-          <div className='font-bold text-white rounded-sm'>Argentinas</div>
+    <div className={styles.root}>
+      <div className="h-screen w-screen flex flex-col bg-[#6CACE4]">
+        <div className="px-5 py-2 bg-slate-200">
+          <p className="text-sm italic mx-5 text-center">
+            Por los creadores de{' '}
+            <a className="underline font-bold" href="https://boludle.com/">
+              Boludle.com
+            </a>
+          </p>
         </div>
-        <div className="flex-1">
-          <div className="flex justify-end mr-4">
-            <div className="h-6 w-6 cursor-pointer" onClick={() => setIsInfoOpen(true)}>
-              <InfoIcon />
+        <div className="mt-6 flex items-center justify-center">
+          <div className="flex-none w-24"></div>
+          <div className="flex flex-1 justify-center text-2xl sm:text-3xl font-montserrat select-none">
+            <div className="">Conexiones&nbsp;</div>
+            <div className="font-bold text-white rounded-sm">Argentinas</div>
+          </div>
+          <div className="flex flex-none w-24 justify-end">
+              <div
+                className="h-12 w-12 cursor-pointer"
+                onClick={() => setIsInfoOpen(true)}
+              >
+                <InfoIcon />
             </div>
           </div>
         </div>
-      </div>
-      <div className="mt-4 flex justify-center items-center ">
-        <div className='relative flex items-center gap-1'>
-          <span className='select-none'>
-            Creá cuatro grupos de cuatro palabras!
-          </span>
-          {/* <div className='flex w-full justify-center -translate-x-2'> */}
-          <img src={Mate} className='w-6' />
-          {/* </div> */}
-          <Alert label={label} visible={active} />
-
+        <div className="mt-4 flex justify-center items-center ">
+          <div className="relative flex items-center gap-1">
+            <span className="select-none">
+              Creá cuatro grupos de cuatro palabras!
+            </span>
+            <img alt="mate" src={Mate} className="w-6" />
+            <Alert label={label} visible={active} />
+          </div>
         </div>
-      </div>
-      <div className="mt-4 mx-2">
-        <div className="flex justify-center w-full ">
-          <div ref={containerRef} className="relative w-full max-w-[500px]" >
-            <div className="absolute w-full h-full" >
-              <div className="flex flex-col gap-y-2">
-                <SolutionRow solution={solutions.at(0)} height={tileHeight} />
-                <SolutionRow solution={solutions.at(1)} height={tileHeight} />
-                <SolutionRow solution={solutions.at(2)} height={tileHeight} />
-                <SolutionRow solution={solutions.at(3)} height={tileHeight} />
+        <div className="mt-4 mx-2">
+          <div className="flex justify-center w-full ">
+            <div ref={containerRef} className="relative w-full max-w-[500px]">
+              <div className="absolute w-full h-full">
+                <div className="flex flex-col gap-y-2">
+                  <SolutionRow solution={solutions.at(0)} height={tileHeight} />
+                  <SolutionRow solution={solutions.at(1)} height={tileHeight} />
+                  <SolutionRow solution={solutions.at(2)} height={tileHeight} />
+                  <SolutionRow solution={solutions.at(3)} height={tileHeight} />
+                </div>
+              </div>
+              <div className="grid grid-cols-4 gap-2">
+                {tileDatas.map((tileData) => (
+                  <Tile
+                    setTileHeight={setTileHeight}
+                    tileData={tileData}
+                    containerWidth={containerWidth}
+                  />
+                ))}
               </div>
             </div>
-            <div className="grid grid-cols-4 gap-2">
-              {tileDatas.map(tileData => <Tile setTileHeight={setTileHeight} tileData={tileData} containerWidth={containerWidth} />)}
-            </div>
           </div>
         </div>
-      </div>
-      <div className='mt-6 flex justify-center w-full gap-2 items-center'>
-        <div className='select-none'>Intentos restantes</div>
-        <div className='flex'>
-          {Array.from(Array(noOfAttemptsRemainingDelayed)).map(_ => <RemainingDot active />)}
-          {Array.from(Array(4 - noOfAttemptsRemainingDelayed)).map(_ => <RemainingDot />)}
+        <div className="mt-6 flex justify-center w-full gap-2 items-center">
+          <div className="select-none">Intentos restantes</div>
+          <div className="flex">
+            {Array.from(Array(noOfAttemptsRemainingDelayed)).map((_) => (
+              <RemainingDot active />
+            ))}
+            {Array.from(Array(4 - noOfAttemptsRemainingDelayed)).map((_) => (
+              <RemainingDot />
+            ))}
+          </div>
         </div>
-      </div>
-      <div className='mt-6 gap-x-4 flex justify-center'>
-        {
-          autoSolveEnded ? (
-            <Button label='Compartir' onSubmit={share} active filled timeoutAfterClick={100} />
+        <div className="mt-6 gap-x-4 flex justify-center">
+          {autoSolveEnded ? (
+            <Button
+              label="Compartir"
+              onSubmit={share}
+              active
+              filled
+              timeoutAfterClick={100}
+            />
           ) : (
             <>
-              <Button label='Shuffle' onSubmit={shuffle} active timeoutAfterClick={100} />
-              <Button label='Deseleccionar' onSubmit={deselectAll} active={canDeselect} timeoutAfterClick={100} />
-              <Button label='Enviar' onSubmit={submit} active={canSubmit} filled timeoutAfterClick={3_000} onClickInactive={() => triggerAlert("Seleccioná cuatro palabras", 0, 3_000)} />
+              <Button
+                label="Shuffle"
+                onSubmit={shuffle}
+                active
+                timeoutAfterClick={100}
+              />
+              <Button
+                label="Deseleccionar"
+                onSubmit={deselectAll}
+                active={canDeselect}
+                timeoutAfterClick={100}
+              />
+              <Button
+                label="Enviar"
+                onSubmit={submit}
+                active={canSubmit}
+                filled
+                timeoutAfterClick={3_000}
+                onClickInactive={() =>
+                  triggerAlert('Seleccioná cuatro palabras', 0, 3_000)
+                }
+              />
             </>
-          )
-        }
+          )}
+        </div>
+        <InfoModal
+          isOpen={isInfoOpen}
+          handleClose={() => setIsInfoOpen(false)}
+        />
+        <EndScreenModal
+          isOpen={isEndScreenOpen}
+          handleClose={() => setIsEndScreenOpen(false)}
+          emojiRepresentation={emojiRepresentation}
+          gameWon={gameWon}
+          onShare={() => triggerAlert('Copiado', 0, 5_000)}
+        />
       </div>
     </div>
   )

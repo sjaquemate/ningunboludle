@@ -4,7 +4,7 @@ import { Histogram } from '../stats/Histogram'
 import { GameStats } from '../../lib/localStorage'
 import { shareStatus } from '../../lib/share'
 import { solution, definition, tomorrow } from '../../lib/words'
-import { BaseModal } from '../../shared/modals/BaseModal'
+import { BaseModal } from '../../../shared/modals/BaseModal'
 import {
   STATISTICS_TITLE,
   GUESS_DISTRIBUTION_TEXT,
@@ -53,7 +53,7 @@ export const StatsModal = ({
       {(isGameLost || isGameWon) && (
         <div>
           <h4 className="text-lg leading-6 font-medium text-gray-900 dark:text-gray-100">
-            definición
+            Definición
           </h4>
           <div>
             <h5>
@@ -111,7 +111,7 @@ export const StatsModal = ({
       )}
 
       <div className="mt-5">
-        mandanos sugerencias via{' '}
+        Mandanos sugerencias via{' '}
         <a href="https://twitter.com/boludle" className="underline font-bold">
           Twitter
         </a>{' '}

@@ -1,4 +1,4 @@
-import './boludle.css'
+import styles from './boludle.css'
 import { useState, useEffect } from 'react'
 import { Grid } from './components/grid/Grid'
 import { Keyboard } from './components/keyboard/Keyboard'
@@ -171,7 +171,8 @@ function Boludle() {
   }
 
   return (
-      <div className="h-screen flex flex-col">
+    <div className={styles.root}>
+      <div className="bg-[#74acdf] h-screen flex flex-col">
         <Navbar
           setIsInfoModalOpen={setIsInfoModalOpen}
           setIsStatsModalOpen={setIsStatsModalOpen}
@@ -212,6 +213,7 @@ function Boludle() {
           <AlertContainer />
         </div>
       </div>
+    </div>
   )
 }
 
