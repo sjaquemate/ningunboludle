@@ -4,7 +4,7 @@ import { Histogram } from '../stats/Histogram'
 import { GameStats } from '../../lib/localStorage'
 import { shareStatus } from '../../lib/share'
 import { solution, definition, tomorrow } from '../../lib/words'
-import { BaseModal } from './BaseModal'
+import { BaseModal } from '../../shared/modals/BaseModal'
 import {
   STATISTICS_TITLE,
   GUESS_DISTRIBUTION_TEXT,

@@ -1,4 +1,4 @@
-import { BaseModal } from '../../modals/BaseModal'
+import { BaseModal } from '../../shared/modals/BaseModal'
 import { Tile } from '../Tile'
 
 function DemoTile({ word, selected = false }: { word: string, selected?: boolean }) {

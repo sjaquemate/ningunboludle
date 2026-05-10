@@ -1,4 +1,4 @@
-import { BaseModal } from './BaseModal'
+import { BaseModal } from '../../shared/modals/BaseModal'
 import { SettingsToggle } from './SettingsToggle'
 import {
   HARD_MODE_DESCRIPTION,

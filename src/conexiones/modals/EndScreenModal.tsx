@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTime } from '../hooks'
 import { EmojiRepresentation, getPuzzleNumber, shareStatus } from '../share'
 import { Button } from '../components/Button'
-import { BaseModal } from '../../modals/BaseModal'
+import { BaseModal } from '../../shared/modals/BaseModal'
 
 type Props = {
   isOpen: boolean

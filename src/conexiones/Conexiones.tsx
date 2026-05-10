@@ -3,7 +3,7 @@
 import { twMerge } from 'tailwind-merge';
 import { useEffect, useState } from 'react';
 import { SolutionRow } from './components/SolutionRow';
-import Mate from '../../assets/mate.png';
+import Mate from '../assets/mate.png';
 import { InfoModal } from './modals/InfoModal';
 import { EndScreenModal } from './modals/EndScreenModal';
 import { InfoIcon } from './components/InfoIcon';

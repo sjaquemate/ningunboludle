@@ -1,5 +1,5 @@
 import { Cell } from '../grid/Cell'
-import { BaseModal } from './BaseModal'
+import { BaseModal } from '../../shared/modals/BaseModal'
 
 type Props = {
   isOpen: boolean
