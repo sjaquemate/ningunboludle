@@ -34,6 +34,7 @@ import { default as GraphemeSplitter } from 'grapheme-splitter'
 import { AlertContainer } from './components/alerts/AlertContainer'
 import { useAlert } from './context/AlertContext'
 import { Navbar } from './components/navbar/Navbar'
+import GamesMenu from '../shared/modals/GamesMenu'
 
 function Boludle() {
   const { showError: showErrorAlert, showSuccess: showSuccessAlert } =
@@ -170,48 +171,57 @@ function Boludle() {
     }
   }
 
+
+  const [isGamesMenuOpen, setIsGamesMenuOpen] = useState(false)
+
   return (
     <div className={styles.root}>
-      <div className="bg-[#74acdf] h-screen flex flex-col">
+      <div className="bg-[#74acdf] min-h-screen flex flex-col">
         <Navbar
+          toggleGameMenuOpen={() => setIsGamesMenuOpen(prev => !prev)}
           setIsInfoModalOpen={setIsInfoModalOpen}
           setIsStatsModalOpen={setIsStatsModalOpen}
-          setIsSettingsModalOpen={(value: boolean): void => {}}
         />
-        <div className="pt-2 px-1 pb-8 md:max-w-7xl w-full mx-auto sm:px-6 lg:px-8 flex flex-col grow">
-          <div className="pb-6">
-            <Grid
+        {isGamesMenuOpen ? (
+          <GamesMenu />
+        ) : (
+          <div className="pt-2 px-1 pb-8 md:max-w-7xl w-full mx-auto sm:px-6 lg:px-8 flex flex-col grow">
+            <div className="pb-6">
+              <Grid
+                guesses={guesses}
+                currentGuess={currentGuess}
+                isRevealing={isRevealing}
+                currentRowClassName={currentRowClass}
+              />
+            </div>
+            <Keyboard
+              onChar={onChar}
+              onDelete={onDelete}
+              onEnter={onEnter}
               guesses={guesses}
-              currentGuess={currentGuess}
               isRevealing={isRevealing}
-              currentRowClassName={currentRowClass}
             />
+            <InfoModal
+              isOpen={isInfoModalOpen}
+              handleClose={() => setIsInfoModalOpen(false)}
+            />
+            <StatsModal
+              isOpen={isStatsModalOpen}
+              handleClose={() => setIsStatsModalOpen(false)}
+              guesses={guesses}
+              gameStats={stats}
+              isGameLost={isGameLost}
+              isGameWon={isGameWon}
+              handleShareToClipboard={() =>
+                showSuccessAlert(GAME_COPIED_MESSAGE)
+              }
+              isHardMode={false}
+              isDarkMode={false}
+              isHighContrastMode={false}
+            />
+            <AlertContainer />
           </div>
-          <Keyboard
-            onChar={onChar}
-            onDelete={onDelete}
-            onEnter={onEnter}
-            guesses={guesses}
-            isRevealing={isRevealing}
-          />
-          <InfoModal
-            isOpen={isInfoModalOpen}
-            handleClose={() => setIsInfoModalOpen(false)}
-          />
-          <StatsModal
-            isOpen={isStatsModalOpen}
-            handleClose={() => setIsStatsModalOpen(false)}
-            guesses={guesses}
-            gameStats={stats}
-            isGameLost={isGameLost}
-            isGameWon={isGameWon}
-            handleShareToClipboard={() => showSuccessAlert(GAME_COPIED_MESSAGE)}
-            isHardMode={false}
-            isDarkMode={false}
-            isHighContrastMode={false}
-          />
-          <AlertContainer />
-        </div>
+        )}
       </div>
     </div>
   )

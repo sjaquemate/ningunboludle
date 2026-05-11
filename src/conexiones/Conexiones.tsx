@@ -99,7 +99,8 @@ export default function Conexiones() {
   }
   return (
     <div className={styles.root}>
-      <div className="h-screen w-screen flex flex-col bg-[#6CACE4]">
+      <div className="bg-[#6CACE4]">
+          <div className="h-screen w-screen flex flex-col">
         <div className="px-5 py-2 bg-slate-200">
           <p className="text-sm italic mx-5 text-center">
             Por los creadores de{' '}
@@ -214,6 +215,7 @@ export default function Conexiones() {
           onShare={() => triggerAlert('Copiado', 0, 5_000)}
         />
       </div>
+    </div>
     </div>
   )
 }

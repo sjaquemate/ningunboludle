@@ -1,10 +1,10 @@
-import { ChartBarIcon, InformationCircleIcon } from '@heroicons/react/outline'
+import { ChartBarIcon, InformationCircleIcon, MenuIcon } from '@heroicons/react/outline'
 import ImgMate from '../../../assets/mate.png'
 
 type Props = {
   setIsInfoModalOpen: (value: boolean) => void
   setIsStatsModalOpen: (value: boolean) => void
-  setIsSettingsModalOpen: (value: boolean) => void
+  toggleGameMenuOpen: () => void
 }
 
 function Banner() {
@@ -28,33 +28,30 @@ function Banner() {
   )
 }
 
-export const Navbar = ({ setIsInfoModalOpen, setIsStatsModalOpen }: Props) => {
+export const Navbar = ({ toggleGameMenuOpen, setIsInfoModalOpen, setIsStatsModalOpen }: Props) => {
   return (
-    <div className="mb-[2%]">
-      <Banner />
-      <div className="flex items-center h-[3rem] px-5">
-        <div className="flex-none w-24"></div>
-        <div className="flex flex-1 justify-center items-center">
-          <p className="text-xl font-bold dark:text-white">Boludle</p>
-          <img
-            className="h-6 w-6 ml-1 cursor-pointer dark:stroke-white"
-            src={ImgMate}
-            alt=""
+    <div className="sticky top-0 z-50">
+      {/*<Banner />*/}
+      <div className="flex items-center h-[3rem] bg-white">
+        <div className="w-24">
+          <MenuIcon
+            className="h-6 w-6 ml-4 cursor-pointer"
+            onClick={toggleGameMenuOpen}
           />
         </div>
-        <div className="flex flex-none w-24">
+        <div className="flex flex-1 justify-center items-center">
+          <p className="text-xl font-bold dark:text-white">Boludle</p>
+          <img className="h-6 w-6 ml-1 cursor-pointer" src={ImgMate} alt="" />
+        </div>
+        <div className="flex justify-end w-24">
           <InformationCircleIcon
-            className="h-6 w-6 mr-2 cursor-pointer dark:stroke-white"
+            className="h-6 w-6 mr-2 cursor-pointer"
             onClick={() => setIsInfoModalOpen(true)}
           />
           <ChartBarIcon
-            className="h-6 w-6 mr-3 cursor-pointer dark:stroke-white"
+            className="h-6 w-6 mr-4 cursor-pointer"
             onClick={() => setIsStatsModalOpen(true)}
           />
-          {/* <CogIcon
-            className="h-6 w-6 cursor-pointer dark:stroke-white"
-            onClick={() => setIsSettingsModalOpen(true)}
-          /> */}
         </div>
       </div>
       <hr></hr>
