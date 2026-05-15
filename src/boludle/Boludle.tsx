@@ -4,6 +4,8 @@ import { Grid } from './components/grid/Grid'
 import { Keyboard } from './components/keyboard/Keyboard'
 import { InfoModal } from './components/modals/InfoModal'
 import { StatsModal } from './components/modals/StatsModal'
+import ImgMate from '../assets/mate.png'
+
 import {
   WIN_MESSAGES,
   GAME_COPIED_MESSAGE,
@@ -34,15 +36,55 @@ import { default as GraphemeSplitter } from 'grapheme-splitter'
 import { AlertContainer } from './components/alerts/AlertContainer'
 import { useAlert } from './context/AlertContext'
 import { Navbar } from './components/navbar/Navbar'
-import GamesMenu from '../shared/modals/GamesMenu'
+import { ChartBarIcon, InformationCircleIcon } from '@heroicons/react/outline'
+import { motion } from 'motion/react'
+import { ModalState, useModalState } from '../shared/modals/modal'
+import { GameTransitionWrapper } from '../shared/transitions'
+
 
 function Boludle() {
+  const infoModalState = useModalState(false)
+  const statsModalState = useModalState(false)
+
+  return (
+    <div className={styles.root}>
+      <Navbar>
+        <>
+          <p className="text-xl font-bold">Boludle</p>
+          <img className="h-6 w-6 ml-1 cursor-pointer" src={ImgMate} alt="" />
+        </>
+        <InformationCircleIcon
+          className="h-6 w-6 mr-2 cursor-pointer"
+          onClick={infoModalState.open}
+        />
+        <ChartBarIcon
+          className="h-6 w-6 cursor-pointer"
+          onClick={statsModalState.open}
+        />
+      </Navbar>
+      <GameTransitionWrapper>
+        <div className="bg-[#74acdf] min-h-screen flex flex-col">
+          <BoludleGame
+            infoModalState={infoModalState}
+            statsModalState={statsModalState}
+          />
+        </div>
+      </GameTransitionWrapper>
+    </div>
+  )
+}
+
+function BoludleGame({
+  infoModalState,
+  statsModalState,
+}: {
+  infoModalState: ModalState
+  statsModalState: ModalState
+}) {
   const { showError: showErrorAlert, showSuccess: showSuccessAlert } =
     useAlert()
   const [currentGuess, setCurrentGuess] = useState('')
   const [isGameWon, setIsGameWon] = useState(false)
-  const [isInfoModalOpen, setIsInfoModalOpen] = useState(false)
-  const [isStatsModalOpen, setIsStatsModalOpen] = useState(false)
   const [currentRowClass, setCurrentRowClass] = useState('')
   const [isGameLost, setIsGameLost] = useState(false)
   const [isRevealing, setIsRevealing] = useState(false)
@@ -71,7 +113,7 @@ function Boludle() {
     // show the user the how-to info modal
     if (!loadGameStateFromLocalStorage()) {
       setTimeout(() => {
-        setIsInfoModalOpen(true)
+        infoModalState.open()
       }, WELCOME_INFO_MODAL_MS)
     }
   }, [])
@@ -92,13 +134,13 @@ function Boludle() {
 
       showSuccessAlert(winMessage, {
         delayMs,
-        onClose: () => setIsStatsModalOpen(true),
+        onClose: statsModalState.open,
       })
     }
 
     if (isGameLost) {
       setTimeout(() => {
-        setIsStatsModalOpen(true)
+        statsModalState.open()
       }, GAME_LOST_INFO_DELAY)
     }
   }, [isGameWon, isGameLost, showSuccessAlert])
@@ -171,60 +213,41 @@ function Boludle() {
     }
   }
 
-
-  const [isGamesMenuOpen, setIsGamesMenuOpen] = useState(false)
-
   return (
-    <div className={styles.root}>
-      <div className="bg-[#74acdf] min-h-screen flex flex-col">
-        <Navbar
-          toggleGameMenuOpen={() => setIsGamesMenuOpen(prev => !prev)}
-          setIsInfoModalOpen={setIsInfoModalOpen}
-          setIsStatsModalOpen={setIsStatsModalOpen}
+    <div className="pt-6 px-1 pb-8 md:max-w-7xl w-full mx-auto sm:px-6 lg:px-8 flex flex-col grow">
+      <div className="pb-6">
+        <Grid
+          guesses={guesses}
+          currentGuess={currentGuess}
+          isRevealing={isRevealing}
+          currentRowClassName={currentRowClass}
         />
-        {isGamesMenuOpen ? (
-          <GamesMenu />
-        ) : (
-          <div className="pt-2 px-1 pb-8 md:max-w-7xl w-full mx-auto sm:px-6 lg:px-8 flex flex-col grow">
-            <div className="pb-6">
-              <Grid
-                guesses={guesses}
-                currentGuess={currentGuess}
-                isRevealing={isRevealing}
-                currentRowClassName={currentRowClass}
-              />
-            </div>
-            <Keyboard
-              onChar={onChar}
-              onDelete={onDelete}
-              onEnter={onEnter}
-              guesses={guesses}
-              isRevealing={isRevealing}
-            />
-            <InfoModal
-              isOpen={isInfoModalOpen}
-              handleClose={() => setIsInfoModalOpen(false)}
-            />
-            <StatsModal
-              isOpen={isStatsModalOpen}
-              handleClose={() => setIsStatsModalOpen(false)}
-              guesses={guesses}
-              gameStats={stats}
-              isGameLost={isGameLost}
-              isGameWon={isGameWon}
-              handleShareToClipboard={() =>
-                showSuccessAlert(GAME_COPIED_MESSAGE)
-              }
-              isHardMode={false}
-              isDarkMode={false}
-              isHighContrastMode={false}
-            />
-            <AlertContainer />
-          </div>
-        )}
       </div>
+      <Keyboard
+        onChar={onChar}
+        onDelete={onDelete}
+        onEnter={onEnter}
+        guesses={guesses}
+        isRevealing={isRevealing}
+      />
+      <InfoModal
+        isOpen={infoModalState.isOpen}
+        handleClose={infoModalState.close}
+      />
+      <StatsModal
+        isOpen={statsModalState.isOpen}
+        handleClose={statsModalState.close}
+        guesses={guesses}
+        gameStats={stats}
+        isGameLost={isGameLost}
+        isGameWon={isGameWon}
+        handleShareToClipboard={() => showSuccessAlert(GAME_COPIED_MESSAGE)}
+        isHardMode={false}
+        isDarkMode={false}
+        isHighContrastMode={false}
+      />
+      <AlertContainer />
     </div>
   )
 }
-
 export default Boludle

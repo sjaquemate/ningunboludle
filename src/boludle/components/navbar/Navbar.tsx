@@ -1,10 +1,13 @@
 import { ChartBarIcon, InformationCircleIcon, MenuIcon } from '@heroicons/react/outline'
-import ImgMate from '../../../assets/mate.png'
+import { useNavigate } from 'react-router-dom'
 
 type Props = {
-  setIsInfoModalOpen: (value: boolean) => void
-  setIsStatsModalOpen: (value: boolean) => void
-  toggleGameMenuOpen: () => void
+  // setIsInfoModalOpen: (value: boolean) => void
+
+  // setIsStatsModalOpen: (value: boolean) => void
+  // toggleGameMenuOpen: () => void
+  children: React.ReactNode[]
+  closeMenu?: boolean
 }
 
 function Banner() {
@@ -28,7 +31,10 @@ function Banner() {
   )
 }
 
-export const Navbar = ({ toggleGameMenuOpen, setIsInfoModalOpen, setIsStatsModalOpen }: Props) => {
+export const Navbar = (props: Props) => {
+
+  const navigate = useNavigate()
+
   return (
     <div className="sticky top-0 z-50">
       {/*<Banner />*/}
@@ -36,22 +42,14 @@ export const Navbar = ({ toggleGameMenuOpen, setIsInfoModalOpen, setIsStatsModal
         <div className="w-24">
           <MenuIcon
             className="h-6 w-6 ml-4 cursor-pointer"
-            onClick={toggleGameMenuOpen}
+            onClick={() => props.closeMenu ? navigate(-1) : navigate('/juegos')}
           />
         </div>
         <div className="flex flex-1 justify-center items-center">
-          <p className="text-xl font-bold dark:text-white">Boludle</p>
-          <img className="h-6 w-6 ml-1 cursor-pointer" src={ImgMate} alt="" />
+          {props.children.at(0)}
         </div>
-        <div className="flex justify-end w-24">
-          <InformationCircleIcon
-            className="h-6 w-6 mr-2 cursor-pointer"
-            onClick={() => setIsInfoModalOpen(true)}
-          />
-          <ChartBarIcon
-            className="h-6 w-6 mr-4 cursor-pointer"
-            onClick={() => setIsStatsModalOpen(true)}
-          />
+        <div className="flex justify-end w-24 mr-4">
+          {props.children.slice(1)}
         </div>
       </div>
       <hr></hr>

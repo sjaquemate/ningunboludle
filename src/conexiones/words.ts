@@ -3,6 +3,7 @@ import { Grouping } from "./useGameState"
 
 export function useGroupings(date: Date) {
 
+  date = new Date(Date.parse('2024-06-01'))
   const [groupings, setGroupings] = useState<Grouping[]>()
 
   useEffect(() => {
