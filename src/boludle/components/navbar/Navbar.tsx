@@ -39,10 +39,13 @@ export const Navbar = (props: Props) => {
       {/*<Banner />*/}
       <div className="flex items-center h-[3rem] bg-white">
         <div className="w-16">
-          <Bars3Icon
-            className="h-6 w-6 ml-4 cursor-pointer"
+          <button
+            aria-label="menu"
+            className="ml-4 align-middle"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-          />
+          >
+            <Bars3Icon className="h-6 w-6" />
+          </button>
         </div>
         <div className="flex flex-1 justify-center items-center">
           {props.children.at(0)}
