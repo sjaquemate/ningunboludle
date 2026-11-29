@@ -14,7 +14,6 @@ import { useGameState } from './useGameState'
 import { Navbar } from '../boludle/components/navbar/Navbar'
 import { InformationCircleIcon } from '@heroicons/react/outline'
 import { ModalState, useModalState } from '../shared/modals/modal'
-import { GameTransitionWrapper } from '../shared/transitions'
 
 function RemainingDot({ active }: { active?: boolean }) {
   const color = active ? 'text-yellow-400' : 'text-neutral-600'
@@ -65,9 +64,7 @@ export default function Conexiones() {
           onClick={infoModalState.open}
         />
       </Navbar>
-      <GameTransitionWrapper>
-        <ConexionesGame infoModalState={infoModalState} />
-      </GameTransitionWrapper>
+      <ConexionesGame infoModalState={infoModalState} />
     </div>
   )
 }

@@ -37,9 +37,7 @@ import { AlertContainer } from './components/alerts/AlertContainer'
 import { useAlert } from './context/AlertContext'
 import { Navbar } from './components/navbar/Navbar'
 import { ChartBarIcon, InformationCircleIcon } from '@heroicons/react/outline'
-import { motion } from 'motion/react'
 import { ModalState, useModalState } from '../shared/modals/modal'
-import { GameTransitionWrapper } from '../shared/transitions'
 
 
 function Boludle() {
@@ -62,14 +60,12 @@ function Boludle() {
           onClick={statsModalState.open}
         />
       </Navbar>
-      <GameTransitionWrapper>
-        <div className="bg-[#74acdf] min-h-screen flex flex-col">
-          <BoludleGame
-            infoModalState={infoModalState}
-            statsModalState={statsModalState}
-          />
-        </div>
-      </GameTransitionWrapper>
+      <div className="bg-[#74acdf] min-h-screen flex flex-col">
+        <BoludleGame
+          infoModalState={infoModalState}
+          statsModalState={statsModalState}
+        />
+      </div>
     </div>
   )
 }
