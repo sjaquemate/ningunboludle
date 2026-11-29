@@ -7,7 +7,6 @@ export function GameTransitionWrapper({children}: {children: ReactNode}) {
       layoutId='game-transition'
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
       transition={{ duration: .3 }}
   >
       {children}

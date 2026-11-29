@@ -3,15 +3,12 @@ import ReactDOM from 'react-dom'
 import reportWebVitals from './reportWebVitals'
 import App from './App'
 import { AlertProvider } from './boludle/context/AlertContext'
-import { AnimatePresence } from 'motion/react'
 
 ReactDOM.render(
   <React.StrictMode>
-    <AnimatePresence mode="wait">
-      <AlertProvider>
-        <App />
-      </AlertProvider>
-    </AnimatePresence>
+    <AlertProvider>
+      <App />
+    </AlertProvider>
   </React.StrictMode>,
   document.getElementById('root')
 )
