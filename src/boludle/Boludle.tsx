@@ -36,7 +36,7 @@ import { default as GraphemeSplitter } from 'grapheme-splitter'
 import { AlertContainer } from './components/alerts/AlertContainer'
 import { useAlert } from './context/AlertContext'
 import { Navbar } from './components/navbar/Navbar'
-import { ChartBarIcon, InformationCircleIcon } from '@heroicons/react/outline'
+import { ChartBarIcon, InformationCircleIcon } from '@heroicons/react/24/outline'
 import { ModalState, useModalState } from '../shared/modals/modal'
 
 

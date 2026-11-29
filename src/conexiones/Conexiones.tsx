@@ -12,7 +12,7 @@ import { emptyGrouping, useGroupings } from './words'
 import { useAlertState, useContainer, useDelay } from './hooks'
 import { useGameState } from './useGameState'
 import { Navbar } from '../boludle/components/navbar/Navbar'
-import { InformationCircleIcon } from '@heroicons/react/outline'
+import { InformationCircleIcon } from '@heroicons/react/24/outline'
 import { ModalState, useModalState } from '../shared/modals/modal'
 
 function RemainingDot({ active }: { active?: boolean }) {

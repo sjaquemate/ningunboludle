@@ -1,8 +1,8 @@
 import {
   ChartBarIcon,
   InformationCircleIcon,
-  MenuIcon,
-} from '@heroicons/react/outline'
+  Bars3Icon,
+} from '@heroicons/react/24/outline'
 import { useNavigate } from '@tanstack/react-router'
 import { gamesMenuRoute } from '../../../App'
 
@@ -44,7 +44,7 @@ export const Navbar = (props: Props) => {
       {/*<Banner />*/}
       <div className="flex items-center h-[3rem] bg-white">
         <div className="w-24">
-          <MenuIcon
+          <Bars3Icon
             className="h-6 w-6 ml-4 cursor-pointer"
             onClick={() =>
               props.closeMenu
