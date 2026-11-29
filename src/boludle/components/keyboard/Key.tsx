@@ -11,6 +11,7 @@ type Props = {
   status?: CharStatus
   onClick: (value: string) => void
   isRevealing?: boolean
+  isAction?: boolean
 }
 
 export const Key = ({
@@ -20,6 +21,7 @@ export const Key = ({
   value,
   onClick,
   isRevealing,
+  isAction,
 }: Props) => {
   const keyDelayMs = REVEAL_TIME_MS * MAX_WORD_LENGTH
   const isHighContrast = getStoredIsHighContrastMode()
@@ -28,8 +30,10 @@ export const Key = ({
     'flex items-center justify-center rounded mx-0.5 text-xs font-bold cursor-pointer select-none dark:text-white',
     {
       'transition ease-in-out': isRevealing,
+      'bg-blue-500 hover:bg-blue-600 active:bg-blue-600 text-white':
+        !status && isAction,
       'bg-slate-200 dark:bg-slate-600 hover:bg-slate-300 active:bg-slate-400':
-        !status,
+        !status && !isAction,
       'bg-slate-400 dark:bg-slate-800 text-white': status === 'absent',
       'bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white':
         status === 'correct' && isHighContrast,
