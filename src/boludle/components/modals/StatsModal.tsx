@@ -110,17 +110,6 @@ export const StatsModal = ({
         </div>
       )}
 
-      <div className="mt-5">
-        Mandanos sugerencias via{' '}
-        <a href="https://twitter.com/boludle" className="underline font-bold">
-          Twitter
-        </a>{' '}
-        o via{' '}
-        <a href="mailto:info@boludle.com" className="underline font-bold">
-          Mail
-        </a>{' '}
-      </div>
-
       <h4 className="text-lg leading-6 font-medium text-gray-900 dark:text-gray-100">
         <br />
         {STATISTICS_TITLE}
