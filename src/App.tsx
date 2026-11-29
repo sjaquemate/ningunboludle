@@ -8,45 +8,45 @@ import React from 'react'
 
 import {
   RouterProvider,
-  Route,
   createRootRoute,
+  createRoute,
   createRouter,
   redirect,
 } from '@tanstack/react-router'
 
 const rootRoute = createRootRoute()
 
-const buildInfoRoute = new Route({
+const buildInfoRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/build/info',
   component: BuildInfo,
 })
 
-export const gamesMenuRoute = new Route({
+export const gamesMenuRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/juegos',
   component: GamesMenu,
 })
 
-export const conexionesRoute = new Route({
+export const conexionesRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/conexiones',
   component: Conexiones,
 })
 
-export const boludleRoute = new Route({
+export const boludleRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/boludle',
   component: Boludle,
 })
 
-const indexRoute = new Route({
+const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
   beforeLoad: () => { throw redirect({ to: '/boludle', replace: true }) },
 })
 
-const notFoundRoute = new Route({
+const notFoundRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '*',
   component: Boludle,
