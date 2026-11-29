@@ -18,18 +18,6 @@ export type Position = {
   j: number
 }
 
-function getFontSize(wordLength: number) {
-  if (wordLength < 8) {
-    return 'text-md'
-  } else if (wordLength < 11) {
-    return 'text-xs'
-  } else if (wordLength < 14) {
-    return 'text-[10px]'
-  } else {
-    return 'text-[7px]'
-  }
-}
-
 export function Tile({
   setTileHeight,
   tileData,
@@ -40,9 +28,9 @@ export function Tile({
   containerWidth?: number
 }) {
   const { word, status, selected, setSelected, dx, dy } = tileData
-  const fontSize = getFontSize(
-    Math.max(...word.split('\n').map((partial) => partial.length)),
-  )
+  const longestLine = Math.max(...word.split('\n').map((p) => p.length))
+  // scale to the tile's own width (cqw), so board and info-modal tiles both fit; 0.8em ≈ widest avg bold uppercase char
+  const fontSize = `min(19cqw, 20px, calc((100cqw - 8px) / ${longestLine * 0.8}))`
 
   const { ref: tileRef, height: tileHeight, width: tileWidth } = useContainer()
 
@@ -77,7 +65,7 @@ export function Tile({
       ref={tileRef}
       key={word}
       onClick={onClick}
-      className={twMerge('cursor-pointer aspect-square transition')}
+      className="cursor-pointer aspect-square transition [container-type:inline-size]"
       style={{
         transform: `translate(${translateX}px, ${translateY}px)`,
         transitionDuration: `400ms`,
@@ -92,13 +80,12 @@ export function Tile({
           selected ? 'bg-slate-500' : 'bg-white',
           animation,
         )}
-        style={{}}
       >
         <div
           key={word}
+          style={{ fontSize }}
           className={twMerge(
-            'flex h-full w-full items-center justify-center font-bold uppercase select-none whitespace-pre text-center',
-            fontSize,
+            'flex h-full w-full px-1 items-center justify-center font-bold uppercase select-none whitespace-pre text-center',
             selected ? 'text-white' : 'text-black',
           )}
         >

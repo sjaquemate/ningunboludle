@@ -1,6 +1,6 @@
 import { useNavigate } from '@tanstack/react-router'
 import { XMarkIcon } from '@heroicons/react/24/outline'
-import { boludleRoute, conexionesRoute } from '../../App'
+import { conexionesRoute } from '../../App'
 import { boludleTileColors, conexionesTileColors } from '../colors'
 
 const { correct: G, present: Y, absent: A } = boludleTileColors
@@ -61,7 +61,7 @@ export default function GamesMenu({ close }: { close: () => void }) {
             [Y, G, A, G, A],
             [G, G, G, G, G],
           ]}
-          onClick={() => go(boludleRoute.id)}
+          onClick={() => go('/')}
         />
         <GameTile
           title="Conexiones Argentinas"
