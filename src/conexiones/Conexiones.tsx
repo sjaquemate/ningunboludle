@@ -58,7 +58,7 @@ export default function Conexiones() {
   return (
     <div>
       <Navbar>
-        <div></div>
+        <p className="text-xl font-bold">Conexiones Argentinas</p>
         <InformationCircleIcon
           className="h-6 w-6 cursor-pointer"
           onClick={infoModalState.open}
@@ -136,13 +136,7 @@ function ConexionesGame({ infoModalState }: { infoModalState: ModalState }) {
     <div className={styles.root}>
       <div className="bg-[#6CACE4]">
         <div className="h-screen w-screen flex flex-col">
-          <div className="mt-6 flex items-center justify-center">
-            <div className="flex justify-center text-2xl sm:text-3xl font-montserrat select-none">
-              <div className="">Conexiones&nbsp;</div>
-              <div className="font-bold text-white rounded-sm">Argentinas</div>
-            </div>
-          </div>
-          <div className="mt-4 flex justify-center items-center ">
+          <div className="mt-4 flex justify-center items-center">
             <div className="relative flex items-center gap-1">
               <span className="select-none">
                 Creá cuatro grupos de cuatro palabras!

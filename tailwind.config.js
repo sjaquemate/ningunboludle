@@ -27,10 +27,6 @@ module.exports = {
       },
     },
     extend: {
-      fontFamily: {
-        argentina: ['"Argentina"', "sans-serif"],
-        montserrat: ['"Montserrat"', "sans-serif"]
-      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -83,12 +79,17 @@ module.exports = {
           wrong: {
             '25%': { transform: 'translateX(-4%)' },
             '75%': { transform: 'translateX(4%)' },
-          }
+          },
+          'slide-in-left': {
+            '0%': { transform: 'translateX(-100%)', opacity: '0' },
+            '100%': { transform: 'translateX(0)', opacity: '1' },
+          },
       },
       animation: {
         'scale-big-normal': 'scale 200ms ease-in-out',
         'bounce-attempt': 'attempt 500ms ease-in-out',
         'shake-wrong': 'wrong 300ms linear',
+        'slide-in-left': 'slide-in-left 600ms ease-out',
       },
     },
   },
