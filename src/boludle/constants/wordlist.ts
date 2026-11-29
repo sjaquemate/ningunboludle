@@ -54,8 +54,8 @@ const DEFINITIONS: Definition[] = [
       'sinónimo de playo, bajo en profunidad. (De uso popular en Mendoza.)',
   },
   {
-    word: 'bondi',
-    definition: 'sinónimo de colectivo, bus.',
+    word: 'messi',
+    definition: 'GOAT',
   },
   {
     word: 'guita',
