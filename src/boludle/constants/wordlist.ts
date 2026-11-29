@@ -50,7 +50,8 @@ const DEFINITIONS: Definition[] = [
   },
   {
     word: 'pando',
-    definition: 'sinónimo de playo, bajo en profunidad. (De uso popular en Mendoza.)',
+    definition:
+      'sinónimo de playo, bajo en profunidad. (De uso popular en Mendoza.)',
   },
   {
     word: 'bondi',
@@ -94,7 +95,8 @@ const DEFINITIONS: Definition[] = [
   },
   {
     word: 'facha',
-    definition: 'se usa para referirse a alguien bien arreglado, con buen aspecto.',
+    definition:
+      'se usa para referirse a alguien bien arreglado, con buen aspecto.',
   },
   {
     word: 'skere',
@@ -170,7 +172,8 @@ const DEFINITIONS: Definition[] = [
   },
   {
     word: 'yerba',
-    definition: 'hojas desecadas, ligeramente tostadas usadas para elaborar el mate.',
+    definition:
+      'hojas desecadas, ligeramente tostadas usadas para elaborar el mate.',
   },
   {
     word: 'pingo',
@@ -203,7 +206,7 @@ const DEFINITIONS: Definition[] = [
   {
     word: 'curro',
     definition: 'sinónimo de estafa, o trabajo fácil para ganar dinero.',
-  }
+  },
 ]
 
 let WORDS: string[] = []

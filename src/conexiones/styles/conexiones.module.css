@@ -29,9 +29,19 @@
 
   --radius: 0.5rem;
 }
-.root * { @apply border-border; }
-.root { @apply bg-background text-foreground; }
+.root * {
+  @apply border-border;
+}
+.root {
+  @apply bg-background text-foreground;
+}
 
 /* fonts: keep @font-face here if you want them available app-wide; otherwise inject per-component (see notes) */
-@font-face { font-family: "Argentina"; src: url("./fonts/argentina.otf"); }
-@font-face { font-family: "Montserrat"; src: url("./fonts/montserrat.ttf"); }
+@font-face {
+  font-family: 'Argentina';
+  src: url('./fonts/argentina.otf');
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('./fonts/montserrat.ttf');
+}

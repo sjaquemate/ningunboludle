@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from 'react'
 
 export function useDelay<T>(value: T, timeout: number): T {
   const [delayedValue, setDelayedValue] = useState<T>(value)
@@ -16,12 +16,12 @@ export function useTime(updateIntervalMS: number) {
   useEffect(() => {
     const startTime = new Date()
     const intervalId = setInterval(() => {
-      const dt = (new Date()).getTime() - startTime.getTime()
+      const dt = new Date().getTime() - startTime.getTime()
       setTime(dt)
-    }, updateIntervalMS);
+    }, updateIntervalMS)
     return () => {
       clearInterval(intervalId)
-    };
+    }
   }, [])
 
   return time
@@ -40,13 +40,13 @@ export function useContainer() {
   return {
     ref: ref,
     width: width,
-    height: height
+    height: height,
   } as const
 }
 
 export function useAlertState() {
   const [active, setActive] = useState(false)
-  const [label, setLabel] = useState("")
+  const [label, setLabel] = useState('')
   const triggerAlert = (label: string, delay: number, msToDisable: number) => {
     setLabel(label)
     setTimeout(() => setActive(true), delay)

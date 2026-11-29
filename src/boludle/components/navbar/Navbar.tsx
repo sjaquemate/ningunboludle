@@ -47,9 +47,7 @@ export const Navbar = (props: Props) => {
           <Bars3Icon
             className="h-6 w-6 ml-4 cursor-pointer"
             onClick={() =>
-              props.closeMenu
-                ? () => {}
-                : navigate({to: gamesMenuRoute.id})
+              props.closeMenu ? () => {} : navigate({ to: gamesMenuRoute.id })
             }
           />
         </div>

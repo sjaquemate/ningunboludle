@@ -1,24 +1,29 @@
-import { twMerge } from "tailwind-merge"
-import { useDelay } from "../hooks"
-import { Grouping } from "../useGameState"
+import { twMerge } from 'tailwind-merge'
+import { useDelay } from '../hooks'
+import { Grouping } from '../useGameState'
 
 export type Solution = Grouping
 
-export function SolutionRow({ height, solution }: { height?: number, solution?: Solution }) {
-
+export function SolutionRow({
+  height,
+  solution,
+}: {
+  height?: number
+  solution?: Solution
+}) {
   const active = useDelay(!!solution, 1_500)
 
   const color = difficultyToColor(solution?.difficulty ?? -1)
   return (
-
     <div
       hidden={!active}
       className={twMerge(
-        "w-full select-none transition rounded-md animate-bounce",
+        'w-full select-none transition rounded-md animate-bounce',
         active ? 'opacity-100' : 'opacity-0',
-        active && "animate-scale-big-normal"
+        active && 'animate-scale-big-normal',
       )}
-      style={{ height: height, zIndex: 100, backgroundColor: color }}>
+      style={{ height: height, zIndex: 100, backgroundColor: color }}
+    >
       <div className="flex flex-col h-full justify-center items-center uppercase">
         <div className="text-center font-bold">{solution?.group}</div>
         <div>{solution?.words.join(', ')}</div>

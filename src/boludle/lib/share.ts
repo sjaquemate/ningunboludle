@@ -8,10 +8,11 @@ export const shareStatus = (
   isHardMode: boolean,
   isDarkMode: boolean,
   isHighContrastMode: boolean,
-  handleShareToClipboard: () => void
+  handleShareToClipboard: () => void,
 ) => {
   const textToShare =
-    `boludle.com #${solutionIndex} ${lost ? 'X' : guesses.length
+    `boludle.com #${solutionIndex} ${
+      lost ? 'X' : guesses.length
     }/${MAX_CHALLENGES}${isHardMode ? '*' : ''}\n\n` +
     generateEmojiGrid(guesses, getEmojiTiles(isDarkMode, isHighContrastMode)) +
     '\n\n' +

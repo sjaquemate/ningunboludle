@@ -8,8 +8,8 @@ type Props = {
   isOpen: boolean
   handleClose: () => void
   emojiRepresentation: EmojiRepresentation
-  gameWon: boolean,
-  onShare: () => void 
+  gameWon: boolean
+  onShare: () => void
 }
 
 type Time = {
@@ -19,58 +19,66 @@ type Time = {
 }
 
 function getTitleText(won: boolean) {
-  return won ? 'Sos un verdadero argentino! 🧉' : 'Estás seguro de que sos argentino?' 
+  return won
+    ? 'Sos un verdadero argentino! 🧉'
+    : 'Estás seguro de que sos argentino?'
 }
 
-export const EndScreenModal = ({ isOpen, handleClose, emojiRepresentation, gameWon, onShare }: Props) => {
-
+export const EndScreenModal = ({
+  isOpen,
+  handleClose,
+  emojiRepresentation,
+  gameWon,
+  onShare,
+}: Props) => {
   const timeLeft = useTimeUntilMidnight()
 
   const title = getTitleText(gameWon)
   return (
     <BaseModal title={title} isOpen={isOpen} handleClose={handleClose}>
-
-      <div className='flex flex-col gap-4'>
-
+      <div className="flex flex-col gap-4">
         <p>{`Conexiones Argentinas #${getPuzzleNumber()}`}</p>
 
         <EmojiGrid emojiRepresentation={emojiRepresentation} />
-        <div className=''>
-          <div className=''>
-            Próximo Conexiones en
-          </div>
-          <div className='font-bold text-2xl'>
-            {formatTime(timeLeft)}
-          </div>
+        <div className="">
+          <div className="">Próximo Conexiones en</div>
+          <div className="font-bold text-2xl">{formatTime(timeLeft)}</div>
         </div>
 
-        <Button onSubmit={() => {
-          shareStatus(
-            emojiRepresentation,
-            onShare
-          )
-        }} label='Copiar resultado' active timeoutAfterClick={0} filled />
-
+        <Button
+          onSubmit={() => {
+            shareStatus(emojiRepresentation, onShare)
+          }}
+          label="Copiar resultado"
+          active
+          timeoutAfterClick={0}
+          filled
+        />
       </div>
     </BaseModal>
   )
 }
 
-function EmojiGrid({ emojiRepresentation }: { emojiRepresentation: EmojiRepresentation }) {
-  return <div className='flex flex-col items-center text-2xl'>
-    {emojiRepresentation.map(row => <div className='flex'>
-      {row.map(emoji =>
-        <div>
-          {emoji}
+function EmojiGrid({
+  emojiRepresentation,
+}: {
+  emojiRepresentation: EmojiRepresentation
+}) {
+  return (
+    <div className="flex flex-col items-center text-2xl">
+      {emojiRepresentation.map((row) => (
+        <div className="flex">
+          {row.map((emoji) => (
+            <div>{emoji}</div>
+          ))}
         </div>
-      )
-      }
+      ))}
     </div>
-    )}
-  </div>
+  )
 }
 
-const zeroPad = (num: number, places: number) => String(num).padStart(places, '0')
+const zeroPad = (num: number, places: number) =>
+  String(num).padStart(places, '0')
 
 function getTimeUntilMidnight(now: Date) {
   const midnight = new Date()
@@ -85,7 +93,7 @@ function getTimeUntilMidnight(now: Date) {
   return {
     hours,
     minutes,
-    seconds
+    seconds,
   }
 }
 

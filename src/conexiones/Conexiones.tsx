@@ -34,7 +34,7 @@ function Alert({ label, visible }: { label: string; visible: boolean }) {
     <div
       className={twMerge(
         'absolute left-0 right-0 bottom-0 top-0 transition duration-500 select-none',
-        visible ? 'opacity-100' : 'opacity-0'
+        visible ? 'opacity-100' : 'opacity-0',
       )}
     >
       <div className="flex flex-col items-center">

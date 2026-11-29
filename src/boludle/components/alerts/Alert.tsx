@@ -1,4 +1,3 @@
-import { Fragment } from 'react'
 import { Transition } from '@headlessui/react'
 import classNames from 'classnames'
 
@@ -20,13 +19,12 @@ export const Alert = ({
     {
       'bg-rose-500 text-white': variant === 'error',
       'bg-blue-500 text-white': variant === 'success',
-    }
+    },
   )
 
   return (
     <Transition
       show={isOpen}
-      as={Fragment}
       enter="ease-out duration-300 transition"
       enterFrom="opacity-0"
       enterTo="opacity-100"

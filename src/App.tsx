@@ -43,7 +43,9 @@ export const boludleRoute = createRoute({
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  beforeLoad: () => { throw redirect({ to: '/boludle', replace: true }) },
+  beforeLoad: () => {
+    throw redirect({ to: '/boludle', replace: true })
+  },
 })
 
 const notFoundRoute = createRoute({

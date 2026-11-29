@@ -4,22 +4,21 @@ export type EmojiRepresentation = string[][]
 
 export const shareStatus = (
   emojiRepresentation: EmojiRepresentation,
-  handleShareToClipboard: () => void
+  handleShareToClipboard: () => void,
 ) => {
-  const textToShare = 
-  `ConexionesArgentinas.com.ar
+  const textToShare = `ConexionesArgentinas.com.ar
   
 Día #${getPuzzleNumber()}
-${emojiRepresentation.map(row => row.join('')).join('\n')}
+${emojiRepresentation.map((row) => row.join('')).join('\n')}
   
 #ConexionesArgentinas`
-  
-    navigator.clipboard.writeText(textToShare)
-    handleShareToClipboard()
+
+  navigator.clipboard.writeText(textToShare)
+  handleShareToClipboard()
 }
 
 export function getPuzzleNumber() {
-  const differenceInSeconds = (new Date()).getTime() - GAME_EPOCH.getTime();
-  const differenceInDays = Math.floor(differenceInSeconds / (1000 * 3600 * 24));
+  const differenceInSeconds = new Date().getTime() - GAME_EPOCH.getTime()
+  const differenceInDays = Math.floor(differenceInSeconds / (1000 * 3600 * 24))
   return differenceInDays
 }
