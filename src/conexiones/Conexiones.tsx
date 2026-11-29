@@ -113,11 +113,11 @@ function ConexionesGame({ infoModalState }: { infoModalState: ModalState }) {
 
   if (!groupings) {
     return (
-      <div>
+      <div className="bg-[#6CACE4]">
         <div className="w-screen h-screen flex justify-center items-center">
           <svg
             aria-hidden="true"
-            className="w-8 h-8 text-gray-200 animate-spin fill-[#6CACE4]"
+            className="w-8 h-8 text-white/40 animate-spin fill-white"
             viewBox="0 0 100 101"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
