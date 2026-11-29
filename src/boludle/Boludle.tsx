@@ -1,4 +1,4 @@
-import styles from './boludle.css'
+import './boludle.css'
 import { useState, useEffect } from 'react'
 import { Grid } from './components/grid/Grid'
 import { Keyboard } from './components/keyboard/Keyboard'
@@ -45,7 +45,7 @@ function Boludle() {
   const statsModalState = useModalState(false)
 
   return (
-    <div className={styles.root}>
+    <div className="root">
       <Navbar>
         <>
           <p className="text-xl font-bold">Boludle</p>
