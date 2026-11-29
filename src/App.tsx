@@ -11,7 +11,6 @@ import {
   createRootRoute,
   createRoute,
   createRouter,
-  redirect,
 } from '@tanstack/react-router'
 
 const rootRoute = createRootRoute()
@@ -43,9 +42,7 @@ export const boludleRoute = createRoute({
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  beforeLoad: () => {
-    throw redirect({ to: '/boludle', replace: true })
-  },
+  component: Boludle,
 })
 
 const notFoundRoute = createRoute({
