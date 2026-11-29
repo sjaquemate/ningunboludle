@@ -58,7 +58,10 @@ export default function Conexiones() {
   return (
     <div>
       <Navbar>
-        <p className="text-lg sm:text-xl font-bold whitespace-nowrap">Conexiones Argentinas</p>
+        <>
+          <p className="text-lg sm:text-xl font-bold whitespace-nowrap">Conexiones Argentinas</p>
+          <img className="h-6 w-6 ml-1" src={Mate} alt="" />
+        </>
         <InformationCircleIcon
           className="h-6 w-6 cursor-pointer"
           onClick={infoModalState.open}
@@ -141,7 +144,6 @@ function ConexionesGame({ infoModalState }: { infoModalState: ModalState }) {
               <span className="select-none">
                 Creá cuatro grupos de cuatro palabras!
               </span>
-              <img alt="mate" src={Mate} className="w-6" />
               <Alert label={label} visible={active} />
             </div>
           </div>

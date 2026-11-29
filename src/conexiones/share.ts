@@ -6,7 +6,7 @@ export const shareStatus = (
   emojiRepresentation: EmojiRepresentation,
   handleShareToClipboard: () => void,
 ) => {
-  const textToShare = `ConexionesArgentinas.com.ar
+  const textToShare = `Boludle.com/conexiones
   
 Día #${getPuzzleNumber()}
 ${emojiRepresentation.map((row) => row.join('')).join('\n')}

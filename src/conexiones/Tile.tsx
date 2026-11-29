@@ -89,7 +89,7 @@ export function Tile({
       <div
         className={twMerge(
           'w-full h-full rounded-sm transition',
-          selected ? 'bg-neutral-500' : 'bg-white',
+          selected ? 'bg-slate-500' : 'bg-white',
           animation,
         )}
         style={{}}
