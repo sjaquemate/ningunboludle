@@ -1,19 +1,4 @@
 module.exports = {
-  content: ['./src/**/*.{js,jsx,ts,tsx}'],
-  darkMode: 'class',
-  theme: {
-    extend: {},
-  },
-  plugins: [],
-}
-
-/** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: ['./src/**/conexiones/**/*.{js,jsx,ts,tsx}'],
-  darkMode: 'class',
-  theme: {
-    extend: {},
-  },
   plugins: [],
   darkMode: ["class"],
   content: ['./src/**/*.{js,jsx,ts,tsx}'],
@@ -74,11 +59,11 @@ module.exports = {
             '100%': { transform: 'scale(1)' },
           },
           attempt: {
-            '50%': { transform: 'translateY(-5%)' },
+            '50%': { transform: 'translateY(-7%) scale(1.07)', },
           },
           wrong: {
-            '25%': { transform: 'translateX(-4%)' },
-            '75%': { transform: 'translateX(4%)' },
+            '25%': { transform: 'translateX(-7%)' },
+            '75%': { transform: 'translateX(7%)' },
           },
           'slide-in-left': {
             '0%': { transform: 'translateX(-100%)' },
@@ -87,11 +72,10 @@ module.exports = {
       },
       animation: {
         'scale-big-normal': 'scale 200ms ease-in-out',
-        'bounce-attempt': 'attempt 500ms ease-in-out',
+        'bounce-attempt': 'attempt 400ms ease-in-out',
         'shake-wrong': 'wrong 300ms linear',
         'slide-in-left': 'slide-in-left 200ms ease-out',
       },
     },
   },
-  plugins: [],
 }

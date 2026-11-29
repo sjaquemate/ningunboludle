@@ -58,7 +58,7 @@ export default function Conexiones() {
   return (
     <div>
       <Navbar>
-        <p className="text-xl font-bold">Conexiones Argentinas</p>
+        <p className="text-lg sm:text-xl font-bold whitespace-nowrap">Conexiones Argentinas</p>
         <InformationCircleIcon
           className="h-6 w-6 cursor-pointer"
           onClick={infoModalState.open}

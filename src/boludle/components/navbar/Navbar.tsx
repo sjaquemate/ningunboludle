@@ -42,7 +42,7 @@ export const Navbar = (props: Props) => {
     <div className="sticky top-0 z-50">
       {/*<Banner />*/}
       <div className="flex items-center h-[3rem] bg-white">
-        <div className="w-24">
+        <div className="w-16">
           <Bars3Icon
             className="h-6 w-6 ml-4 cursor-pointer"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -51,7 +51,7 @@ export const Navbar = (props: Props) => {
         <div className="flex flex-1 justify-center items-center">
           {props.children.at(0)}
         </div>
-        <div className="flex justify-end w-24 mr-4">
+        <div className="flex justify-end w-16 mr-4">
           {props.children.slice(1)}
         </div>
       </div>
