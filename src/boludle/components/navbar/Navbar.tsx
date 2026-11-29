@@ -3,8 +3,8 @@ import {
   InformationCircleIcon,
   Bars3Icon,
 } from '@heroicons/react/24/outline'
-import { useNavigate } from '@tanstack/react-router'
-import { gamesMenuRoute } from '../../../App'
+import { useState } from 'react'
+import GamesMenu from '../../../shared/modals/GamesMenu'
 
 type Props = {
   // setIsInfoModalOpen: (value: boolean) => void
@@ -12,7 +12,6 @@ type Props = {
   // setIsStatsModalOpen: (value: boolean) => void
   // toggleGameMenuOpen: () => void
   children: React.ReactNode[]
-  closeMenu?: boolean
 }
 
 function Banner() {
@@ -37,7 +36,7 @@ function Banner() {
 }
 
 export const Navbar = (props: Props) => {
-  const navigate = useNavigate()
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
     <div className="sticky top-0 z-50">
@@ -46,9 +45,7 @@ export const Navbar = (props: Props) => {
         <div className="w-24">
           <Bars3Icon
             className="h-6 w-6 ml-4 cursor-pointer"
-            onClick={() =>
-              props.closeMenu ? () => {} : navigate({ to: gamesMenuRoute.id })
-            }
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
           />
         </div>
         <div className="flex flex-1 justify-center items-center">
@@ -59,6 +56,7 @@ export const Navbar = (props: Props) => {
         </div>
       </div>
       <hr></hr>
+      {isMenuOpen && <GamesMenu close={() => setIsMenuOpen(false)} />}
     </div>
   )
 }

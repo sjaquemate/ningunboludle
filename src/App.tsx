@@ -2,7 +2,6 @@ import './shared/global.css'
 import Boludle from './boludle/Boludle'
 import BuildInfo from './shared/BuildInfo'
 import Conexiones from './conexiones/Conexiones'
-import GamesMenu from './shared/modals/GamesMenu'
 
 import React from 'react'
 
@@ -19,12 +18,6 @@ const buildInfoRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/build/info',
   component: BuildInfo,
-})
-
-export const gamesMenuRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/juegos',
-  component: GamesMenu,
 })
 
 export const conexionesRoute = createRoute({
@@ -53,7 +46,6 @@ const notFoundRoute = createRoute({
 
 const routeTree = rootRoute.addChildren([
   buildInfoRoute,
-  gamesMenuRoute,
   conexionesRoute,
   boludleRoute,
   indexRoute,

@@ -81,15 +81,15 @@ module.exports = {
             '75%': { transform: 'translateX(4%)' },
           },
           'slide-in-left': {
-            '0%': { transform: 'translateX(-100%)', opacity: '0' },
-            '100%': { transform: 'translateX(0)', opacity: '1' },
+            '0%': { transform: 'translateX(-100%)' },
+            '100%': { transform: 'translateX(0)' },
           },
       },
       animation: {
         'scale-big-normal': 'scale 200ms ease-in-out',
         'bounce-attempt': 'attempt 500ms ease-in-out',
         'shake-wrong': 'wrong 300ms linear',
-        'slide-in-left': 'slide-in-left 600ms ease-out',
+        'slide-in-left': 'slide-in-left 200ms ease-out',
       },
     },
   },
