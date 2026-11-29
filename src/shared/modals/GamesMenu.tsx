@@ -1,6 +1,7 @@
-import { motion } from 'motion/react'
 import { Navbar } from '../../boludle/components/navbar/Navbar'
 import { GameTransitionWrapper } from '../transitions'
+import { useNavigate } from '@tanstack/react-router'
+import { boludleRoute } from '../../App'
 
 function GameTile({ text }: { text: string }) {
   return (
@@ -11,6 +12,8 @@ function GameTile({ text }: { text: string }) {
 }
 
 export default function GamesMenu() {
+  const navigate = useNavigate()
+
   return (
     <div className="flex flex-col">
       <Navbar>
@@ -20,8 +23,12 @@ export default function GamesMenu() {
       <GameTransitionWrapper>
         <div className="flex flex-col grow items-center justify-center">
           <div className="flex flex-col gap-y-2">
-            <GameTile text="Boludle" />
-            <GameTile text="Conexiones Argentinas" />
+            <div onClick={() => navigate(boludleRoute)}>
+              <GameTile text="Boludle" />
+            </div>
+            <div onClick={() => navigate(boludleRoute)}>
+              <GameTile text="Conexiones Argentinas" />
+            </div>
           </div>
         </div>
       </GameTransitionWrapper>

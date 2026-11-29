@@ -13,7 +13,7 @@ import { useAlertState, useContainer, useDelay } from './hooks'
 import { useGameState } from './useGameState'
 import { Navbar } from '../boludle/components/navbar/Navbar'
 import { InformationCircleIcon } from '@heroicons/react/outline'
-import { useModalState } from '../shared/modals/modal'
+import { ModalState, useModalState } from '../shared/modals/modal'
 import { GameTransitionWrapper } from '../shared/transitions'
 
 function RemainingDot({ active }: { active?: boolean }) {
@@ -66,12 +66,12 @@ export default function Conexiones() {
         />
       </Navbar>
       <GameTransitionWrapper>
-        <ConexionesGame />
+        <ConexionesGame infoModalState={infoModalState} />
       </GameTransitionWrapper>
     </div>
   )
 }
-function ConexionesGame() {
+function ConexionesGame({ infoModalState }: { infoModalState: ModalState }) {
   const groupings = useGroupings(getDateArgentina())
 
   const { label, active, triggerAlert } = useAlertState()
@@ -99,7 +99,6 @@ function ConexionesGame() {
   const { ref: containerRef, width: containerWidth } = useContainer()
   const [tileHeight, setTileHeight] = useState<number>()
 
-  const [isInfoOpen, setIsInfoOpen] = useState(false)
   const [isEndScreenOpen, setIsEndScreenOpen] = useState(false)
 
   useEffect(() => {
@@ -141,18 +140,9 @@ function ConexionesGame() {
       <div className="bg-[#6CACE4]">
         <div className="h-screen w-screen flex flex-col">
           <div className="mt-6 flex items-center justify-center">
-            <div className="flex-none w-24"></div>
-            <div className="flex flex-1 justify-center text-2xl sm:text-3xl font-montserrat select-none">
+            <div className="flex justify-center text-2xl sm:text-3xl font-montserrat select-none">
               <div className="">Conexiones&nbsp;</div>
               <div className="font-bold text-white rounded-sm">Argentinas</div>
-            </div>
-            <div className="flex flex-none w-24 justify-end">
-              <div
-                className="h-12 w-12 cursor-pointer"
-                onClick={() => setIsInfoOpen(true)}
-              >
-                <InfoIcon />
-              </div>
             </div>
           </div>
           <div className="mt-4 flex justify-center items-center ">
@@ -247,8 +237,8 @@ function ConexionesGame() {
             )}
           </div>
           <InfoModal
-            isOpen={isInfoOpen}
-            handleClose={() => setIsInfoOpen(false)}
+            isOpen={infoModalState.isOpen}
+            handleClose={infoModalState.close}
           />
           <EndScreenModal
             isOpen={isEndScreenOpen}

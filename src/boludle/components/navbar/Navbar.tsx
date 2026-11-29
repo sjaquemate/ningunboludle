@@ -1,5 +1,10 @@
-import { ChartBarIcon, InformationCircleIcon, MenuIcon } from '@heroicons/react/outline'
-import { useNavigate } from 'react-router-dom'
+import {
+  ChartBarIcon,
+  InformationCircleIcon,
+  MenuIcon,
+} from '@heroicons/react/outline'
+import { useNavigate } from '@tanstack/react-router'
+import { gamesMenuRoute } from '../../../App'
 
 type Props = {
   // setIsInfoModalOpen: (value: boolean) => void
@@ -32,7 +37,6 @@ function Banner() {
 }
 
 export const Navbar = (props: Props) => {
-
   const navigate = useNavigate()
 
   return (
@@ -42,7 +46,11 @@ export const Navbar = (props: Props) => {
         <div className="w-24">
           <MenuIcon
             className="h-6 w-6 ml-4 cursor-pointer"
-            onClick={() => props.closeMenu ? navigate(-1) : navigate('/juegos')}
+            onClick={() =>
+              props.closeMenu
+                ? () => {}
+                : navigate({to: gamesMenuRoute.id})
+            }
           />
         </div>
         <div className="flex flex-1 justify-center items-center">
