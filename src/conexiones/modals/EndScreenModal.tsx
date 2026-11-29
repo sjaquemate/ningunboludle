@@ -36,24 +36,28 @@ export const EndScreenModal = ({
   const title = getTitleText(gameWon)
   return (
     <BaseModal title={title} isOpen={isOpen} handleClose={handleClose}>
-      <div className="flex flex-col gap-4">
-        <p>{`Conexiones Argentinas #${getPuzzleNumber()}`}</p>
+      <div className="flex flex-col items-center gap-6 pt-2">
+        <p className="text-sm text-gray-500">{`Conexiones Argentinas #${getPuzzleNumber()}`}</p>
 
         <EmojiGrid emojiRepresentation={emojiRepresentation} />
-        <div className="">
-          <div className="">Próximo Conexiones en</div>
-          <div className="font-bold text-2xl">{formatTime(timeLeft)}</div>
+        <div>
+          <div className="text-sm text-gray-500">Próximo Conexiones en</div>
+          <div className="font-bold text-3xl tabular-nums">
+            {formatTime(timeLeft)}
+          </div>
         </div>
 
-        <Button
-          onSubmit={() => {
-            shareStatus(emojiRepresentation, onShare)
-          }}
-          label="Copiar resultado"
-          active
-          timeoutAfterClick={0}
-          filled
-        />
+        <div className="w-full grid">
+          <Button
+            onSubmit={() => {
+              shareStatus(emojiRepresentation, onShare)
+            }}
+            label="Copiar resultado"
+            active
+            timeoutAfterClick={0}
+            filled
+          />
+        </div>
       </div>
     </BaseModal>
   )
@@ -65,11 +69,11 @@ function EmojiGrid({
   emojiRepresentation: EmojiRepresentation
 }) {
   return (
-    <div className="flex flex-col items-center text-2xl">
-      {emojiRepresentation.map((row) => (
-        <div className="flex">
-          {row.map((emoji) => (
-            <div>{emoji}</div>
+    <div className="flex flex-col items-center gap-1 text-3xl leading-none">
+      {emojiRepresentation.map((row, r) => (
+        <div key={r} className="flex gap-1">
+          {row.map((emoji, c) => (
+            <div key={c}>{emoji}</div>
           ))}
         </div>
       ))}

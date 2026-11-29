@@ -142,7 +142,7 @@ function ConexionesGame({ infoModalState }: { infoModalState: ModalState }) {
           <div className="mt-4 flex justify-center items-center">
             <div className="relative flex items-center gap-1">
               <span className="select-none">
-                Creá cuatro grupos de cuatro palabras!
+                Encontrá los 4 grupos de 4 palabras
               </span>
               <Alert label={label} visible={active} />
             </div>
