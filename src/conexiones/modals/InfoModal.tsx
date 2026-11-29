@@ -74,24 +74,6 @@ export const InfoModal = ({ isOpen, handleClose }: Props) => {
           <p>🟦 Alta</p>
           <p>🟪 Muy Alta</p>
         </div>
-
-        <div className="mt-6 italic text-center">
-          Por los creadores de{' '}
-          <span
-            className="underline font-bold"
-            onClick={() => window.open('https://www.boludle.com')}
-          >
-            Boludle.com
-          </span>
-          . Contactanos en{' '}
-          <span
-            className="underline font-bold"
-            onClick={() => window.open('https://www.twitter.com/boludle')}
-          >
-            Twitter
-          </span>{' '}
-          o <span className="underline font-bold">mili@boludle.com</span>.
-        </div>
       </div>
     </BaseModal>
   )
